@@ -1,0 +1,18 @@
+# Credenciais e variáveis de ambiente reais
+.env
+.env.local
+.env.*
+!.env.example
+credentials.env
+*.cred
+*.key
+*.pem
+
+# Backups e logs
+*.bak
+*.log
+logs/
+
+# Arquivos temporários e do sistema
+.DS_Store
+Thumbs.db

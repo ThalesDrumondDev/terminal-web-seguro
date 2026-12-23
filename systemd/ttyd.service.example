@@ -1,0 +1,19 @@
+# Exemplo sanitizado de unit do systemd para o ttyd
+# Copie e ajuste os placeholders ou use o script install.sh
+
+[Unit]
+Description=ttyd Web Terminal (somente Tailscale)
+After=network-online.target tailscaled.service
+Wants=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+User=SEU_USUARIO
+Group=SEU_USUARIO
+EnvironmentFile=/home/SEU_USUARIO/.config/ttyd/credentials.env
+ExecStart=/home/SEU_USUARIO/.config/ttyd/start-ttyd.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+# Exemplo sanitizado de integração no Homepage (config/services.yaml)
+# Nenhum IP real, domínio real ou senha é fixado neste arquivo.
+
+- Estudos:
+    - Terminal Web:
+        icon: mdi-console
+        href: http://HOST_ATUAL:7681
+        target: _blank
+        description: Acesse o terminal do servidor pelo navegador
