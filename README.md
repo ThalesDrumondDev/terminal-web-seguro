@@ -49,7 +49,7 @@ flowchart LR
 
 1. Clone este repositório em uma pasta separada no servidor:
    ```bash
-   git clone https://github.com/SEU_USUARIO/terminal-web-seguro.git
+   git clone https://github.com/ThalesDrumondDev/terminal-web-seguro.git
    cd terminal-web-seguro
    ```
 
@@ -113,6 +113,7 @@ sudo journalctl -u ttyd -f
 
 - **HTTP com autenticação básica:** a autenticação básica do `ttyd` trafega em HTTP dentro da rede Tailscale. Na prática, a confidencialidade depende da criptografia de ponta a ponta fornecida pelo Tailscale (WireGuard).
 - **Acesso ao shell do usuário:** quem possuir a senha terá acesso completo ao shell de `SEU_USUARIO` (inclusive aos arquivos e permissões desse usuário). Por isso, a senha deve ser longa, única e trocada imediatamente em caso de suspeita de vazamento.
+- **Credencial visível na lista de processos:** o `ttyd` recebe a credencial pelo argumento `-c`, então ela pode ser vista por outros usuários locais da máquina (ex.: em `ps aux`). Em um servidor doméstico de um único usuário o impacto é mínimo, mas em máquina compartilhada isso deve ser considerado.
 
 ## Melhorias futuras
 

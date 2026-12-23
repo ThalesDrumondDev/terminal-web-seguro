@@ -28,7 +28,8 @@ if ! command -v tailscale >/dev/null 2>&1; then
   exit 1
 fi
 
-TS_IP="$(tailscale ip -4 2>/dev/null | head -n1 || true)"
+TS_BIN="$(command -v tailscale)"
+TS_IP="$("$TS_BIN" ip -4 2>/dev/null | head -n1 || true)"
 if [ -z "$TS_IP" ]; then
   echo "Erro: Tailscale não está conectado ou não possui IPv4 ativo. Abortando para não expor a porta." >&2
   exit 1
@@ -94,7 +95,7 @@ cat > "$START_SCRIPT" << SCRIPT_EOF
 #!/usr/bin/env bash
 set -euo pipefail
 
-TS_IP="\$(/usr/bin/tailscale ip -4 | head -n1)"
+TS_IP="\$("$TS_BIN" ip -4 | head -n1)"
 if [ -z "\$TS_IP" ]; then
   echo "Erro: Tailscale IPv4 indisponível. Abortando para não expor a porta." >&2
   exit 1
